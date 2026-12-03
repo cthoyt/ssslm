@@ -229,22 +229,6 @@ Alternatively, install using pip:
 $ python3 -m pip install -e .
 ```
 
-### Pre-commit
-
-You can optionally use [pre-commit](https://pre-commit.com) to automate running
-key code quality checks on each commit. Enable it with:
-
-```console
-$ uvx pre-commit install
-```
-
-Or using `pip`:
-
-```console
-$ pip install pre-commit
-$ pre-commit install
-```
-
 ### 🥼 Testing
 
 After cloning the repository and installing `just` with
@@ -381,7 +365,7 @@ This script does the following:
 4. Push to GitHub. You'll need to make a release going with the commit where the
    version was bumped.
 5. Bump the version to the next patch. If you made big changes and want to bump
-   the version by minor, you can use `tox -e bumpversion -- minor` after.
+   the version by minor, you can use `just bumpversion -- minor` after.
 
 #### Releasing on GitHub
 
