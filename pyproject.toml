@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build>=0.11.2,<1.0"]
+requires = ["uv_build>=0.12.17,<1.0"]
 build-backend = "uv_build"
 
 [project]
@@ -75,7 +75,7 @@ en-core-sci-md = [
     "en-core-sci-md @ https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_md-0.5.4.tar.gz ; python_version < '3.11'",
 ]
 docs = [
-    "sphinx>=8",
+    "sphinx>=9",
     "sphinx-rtd-theme>=3.0",
     "sphinx-click",
     "sphinx-automodapi",
@@ -88,6 +88,7 @@ typing = [
     "mypy",
     "types-requests",
     "types-click",
+    "pydantic",
 ]
 docs-lint = [
     { include-group = "docs" },
@@ -201,6 +202,7 @@ skip = [
 plugins = [
     "pydantic.mypy",
 ]
+ignore_missing_imports = true
 
 # Doc8, see https://doc8.readthedocs.io/en/stable/readme.html#ini-file-usage
 [tool.doc8]
@@ -268,8 +270,6 @@ extend-select = [
 ]
 ignore = [
     "D105", # Missing docstring in magic method
-    "E203", # Black conflicts with the following
-    "DTZ",
 ]
 
 # See https://docs.astral.sh/ruff/settings/#per-file-ignores
@@ -297,6 +297,10 @@ known-first-party = [
 [tool.ruff.format]
 # see https://docs.astral.sh/ruff/settings/#format_docstring-code-format
 docstring-code-format = true
+
+[tool.codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+skip = '.git,.gitignore,.gitattributes,*.svg,docs/build'
 
 [tool.bumpversion]
 current_version = "0.3.1-dev"

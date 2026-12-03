@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/cthoyt/cookiecutter-snekpack",
-  "commit": "95a7f864398c4e8f116ef78c17c47352692afae4",
+  "commit": "4ad7c71c34a325d19f54d418996717bed40a7d30",
   "checkout": null,
   "context": {
     "cookiecutter": {
@@ -13,6 +13,7 @@
       "github_organization_name": "cthoyt",
       "github_repository_name": "ssslm",
       "command_line_interface": true,
+      "pre_commit": false,
       "gitlab": false,
       "runner": "just",
       "citation_file": false,
@@ -26,7 +27,7 @@
       "__gh_slug": "cthoyt/ssslm",
       "__package_name_dashed": "ssslm",
       "_template": "https://github.com/cthoyt/cookiecutter-snekpack",
-      "_commit": "95a7f864398c4e8f116ef78c17c47352692afae4"
+      "_commit": "4ad7c71c34a325d19f54d418996717bed40a7d30"
     }
   },
   "directory": null
