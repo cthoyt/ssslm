@@ -154,7 +154,7 @@ web = [
     "uvicorn",
 ]
 pandas = [
-    "pandas<3.0",
+    "pandas>=3.0",
     "numpy>=2.0.0",
 ]
 rdflib = [
@@ -162,7 +162,7 @@ rdflib = [
 ]
 ontology = [
     # for automated lookup of URI prefixes
-    "bioregistry",
+    "bioregistry>=0.16.0",
 ]
 
 [tool.uv]
