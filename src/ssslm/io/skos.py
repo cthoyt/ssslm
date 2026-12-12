@@ -190,7 +190,7 @@ def read_skos(
     curie_prefix: str | None = ...,
     uri_prefix: str | None = ...,
     reference_cls: None = ...,
-) -> list[LiteralMapping[NamedReference]]: ...
+) -> list[LiteralMapping[NamableReference]]: ...
 
 
 def read_skos(
@@ -198,7 +198,7 @@ def read_skos(
     curie_prefix: str | None = None,
     uri_prefix: str | None = None,
     reference_cls: type[R] | None = None,
-) -> list[LiteralMapping[R]] | list[LiteralMapping[NamedReference]]:
+) -> list[LiteralMapping[R]] | list[LiteralMapping[NamableReference]]:
     """Read literal mappings from a SKOS.
 
     :param graph: Either a URL to a SKOS concept scheme or a pre-parsed SKOS concept
@@ -247,7 +247,7 @@ def _read_rdf(
     converter: curies.Converter,
     reference_cls: type[R] | None = None,
     names: dict[ReferenceTuple, str] | None = None,
-) -> list[LiteralMapping[R]] | list[LiteralMapping[NamedReference]]:
+) -> list[LiteralMapping[R]] | list[LiteralMapping[NamableReference]]:
     """Read literal mappings from RDF.
 
     :param graph: Either a URL to triples or a pre-parsed :class:`rdflib.Graph`.
@@ -281,7 +281,7 @@ def _read_rdf(
     if names is None:
         names = {}
     if reference_cls is None:
-        reference_cls = NamedReference  # type:ignore
+        reference_cls = NamableReference  # type:ignore
     assert reference_cls is not None  # noqa:S101
 
     predicate_uri_to_reference = _get_predicate_to_ref()
